@@ -1,0 +1,79 @@
+<template>
+    <article class="score-card">
+        <header class="card-header">
+            <div class="title-wrap">
+                <span class="header-icon">
+                    <lightning-icon icon-name="utility:metrics" size="small" alternative-text="Enrollment score"></lightning-icon>
+                </span>
+                <h2>Enrollment Readiness Score</h2>
+            </div>
+        </header>
+
+        <template lwc:if={score.data}>
+            <section class="score-summary">
+                <span class={badgeClass}>{score.data.priority}</span>
+                <p class={scoreClass}>
+                    <span>{score.data.score}</span>
+                    <span class="score-total">/ 100</span>
+                </p>
+            </section>
+
+            <dl class="score-details">
+                <div class="detail-row">
+                    <dt>
+                        <lightning-icon icon-name="utility:target" size="x-small" alternative-text=""></lightning-icon>
+                        <span>Recommended Action</span>
+                    </dt>
+                    <dd>{score.data.recommendedAction}</dd>
+                </div>
+                <div class="detail-row">
+                    <dt>
+                        <lightning-icon icon-name="utility:desktop" size="x-small" alternative-text=""></lightning-icon>
+                        <span>Source System</span>
+                    </dt>
+                    <dd>{score.data.sourceSystem}</dd>
+                </div>
+                <div class="detail-row">
+                    <dt>
+                        <lightning-icon icon-name="utility:event" size="x-small" alternative-text=""></lightning-icon>
+                        <span>Scored At</span>
+                    </dt>
+                    <dd>
+                        <lightning-formatted-date-time
+                            value={score.data.scoredAt}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                            hour="2-digit"
+                            minute="2-digit"
+                            time-zone-name="short">
+                        </lightning-formatted-date-time>
+                    </dd>
+                </div>
+            </dl>
+        </template>
+
+        <template lwc:elseif={score.error}>
+            <section class="empty-state error-state">
+                <p class="empty-title">Unable to load enrollment score.</p>
+                <p class="empty-copy">Please refresh the page or contact your Salesforce administrator.</p>
+            </section>
+        </template>
+
+        <template lwc:else>
+            <section class="empty-state">
+                <div class="empty-illustration" aria-hidden="true">
+                    <span class="clipboard">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </div>
+                <div>
+                    <p class="empty-title">No enrollment score available yet.</p>
+                    <p class="empty-copy">Scores from EDMO will appear here once available.</p>
+                </div>
+            </section>
+        </template>
+    </article>
+</template>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores enrollment readiness scores received from EDMO and other intelligence systems.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>Enrollment Score</label>
+    <nameField>
+        <label>Enrollment Score Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>ES-{00000}</displayFormat>
+    </nameField>
+    <pluralLabel>Enrollment Scores</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>
